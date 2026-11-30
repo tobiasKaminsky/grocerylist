@@ -40,5 +40,10 @@ return [
 		['name' => 'GroceryList#shareList', 'url' => '/api/sharees/{id}', 'verb' => 'POST'],
 		['name' => 'GroceryList#searchSharees', 'url' => '/api/sharees/{id}/search', 'verb' => 'GET'],
 		['name' => 'GroceryList#unshareList', 'url' => '/api/sharees/{id}/{userId}', 'verb' => 'DELETE'],
-	]
+	],
+	'ocs' => [
+		// Shopping-list contract v1, see ShoppingListCapability
+		['name' => 'ShoppingListApi#lists', 'url' => '/api/shoppinglist/v1/lists', 'verb' => 'GET'],
+		['name' => 'ShoppingListApi#addItems', 'url' => '/api/shoppinglist/v1/lists/{listId}/items', 'verb' => 'POST'],
+	],
 ];

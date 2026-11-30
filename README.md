@@ -25,6 +25,24 @@ The make command will install or update Composer dependencies if a composer.json
 }
 ```
 
+## Integration with other apps
+
+Grocery List is a provider of the shopping-list contract v1 (see
+[chenasraf/nextcloud-pantry#17](https://github.com/chenasraf/nextcloud-pantry/issues/17)),
+so apps such as Cookbook can send ingredients to any of your lists. It advertises
+itself under `shoppinglist.providers.grocerylist` in the capabilities and offers two
+OCS endpoints:
+
+* `GET /ocs/v2.php/apps/grocerylist/api/shoppinglist/v1/lists`: all lists of the
+  current user, own and shared
+* `POST /ocs/v2.php/apps/grocerylist/api/shoppinglist/v1/lists/{listId}/items`: add
+  items, all or nothing
+
+An item whose name is already on the list is not added twice: a checked item is
+unchecked and gets the new quantity, an unchecked one gets the new quantity added
+(`200 g` + `300 g` → `500 g`, otherwise `2, 200 g`). The item keeps its category.
+`note` and `source` are ignored.
+
 ## Demo data
 
 To fill a test instance with some example lists (Supermarket, Discount Store, Drugstore, Farmers' Market) with categories and items, run:
