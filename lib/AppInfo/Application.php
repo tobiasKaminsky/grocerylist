@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace OCA\GroceryList\AppInfo;
 
+use OCA\GroceryList\Capabilities\ShoppingListCapability;
 use OCA\GroceryList\Listener\UserDeletedListener;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
@@ -26,6 +27,7 @@ class Application extends App implements IBootstrap {
 	#[\Override]
 	public function register(IRegistrationContext $context): void {
 		$context->registerEventListener(UserDeletedEvent::class, UserDeletedListener::class);
+		$context->registerCapability(ShoppingListCapability::class);
 	}
 
 	#[\Override]
