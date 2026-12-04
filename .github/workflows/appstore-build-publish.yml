@@ -135,6 +135,11 @@ jobs:
           cd ${{ env.APP_NAME }}
           krankerl package
 
+      - name: Install gettext
+        # translationtool (make l10n) needs xgettext to convert the po files
+        if: steps.krankerl.outputs.files_exists != 'true'
+        run: sudo apt-get update && sudo apt-get install -y gettext
+
       - name: Package ${{ env.APP_NAME }} ${{ env.APP_VERSION }} with makefile
         if: steps.krankerl.outputs.files_exists != 'true'
         run: |
