@@ -44,6 +44,8 @@ source_package_name=$(source_build_directory)/$(app_name)
 # The release workflow (appstore-build-publish.yml) expects build/artifacts/<app>.tar.gz
 appstore_build_directory=$(CURDIR)/build/artifacts
 appstore_package_name=$(appstore_build_directory)/$(app_name)
+# Nextcloud's translation tool converts translationfiles/<lang>/*.po into l10n/<lang>.js|json
+translationtool_url=https://github.com/nextcloud/docker-ci/raw/9e8d728ef18da2aa756702b90cd48dc986169a48/translations/translationtool/translationtool.phar
 npm=$(shell which npm 2> /dev/null)
 composer=$(shell which composer 2> /dev/null)
 
@@ -87,6 +89,13 @@ else
 	npm run build
 endif
 
+# Generates the l10n/ files Nextcloud loads from the Transifex po files
+.PHONY: l10n
+l10n:
+	mkdir -p $(build_tools_directory)
+	test -f $(build_tools_directory)/translationtool.phar || curl -sSfL -o $(build_tools_directory)/translationtool.phar $(translationtool_url)
+	php $(build_tools_directory)/translationtool.phar convert-po-files
+
 # Removes the appstore build
 .PHONY: clean
 clean:
@@ -125,6 +134,7 @@ source:
 .PHONY: appstore
 appstore:
 	make npm
+	make l10n
 	rm -f $(appstore_package_name).tar.gz
 	mkdir -p $(appstore_build_directory)
 	tar cvzf $(appstore_package_name).tar.gz \
@@ -142,6 +152,7 @@ appstore:
 	--exclude="../$(app_name)/src" \
 	--exclude="../$(app_name)/psalm.xml" \
 	--exclude="../$(app_name)/REUSE.toml" \
+	--exclude="../$(app_name)/renovate.json" \
 	--exclude="../$(app_name)/*.config.js" \
 	--exclude="../$(app_name)/tsconfig.json" \
 	--exclude="../$(app_name)/package-lock.json" \

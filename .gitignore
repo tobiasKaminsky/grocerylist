@@ -1,9 +1,14 @@
 /node_modules/
 /vendor/
 /build/artifacts/
+/build/tools/
 /*.iml
 
 # The content of this directories is build from the JS source (`src/`) when running `npm run build`
 js/
 css/
 /.php-cs-fixer.cache
+
+# Generated from translationfiles/ when running `make l10n`
+/l10n/*
+!/l10n/.gitkeep
