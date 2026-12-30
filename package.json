@@ -28,7 +28,7 @@
     "extends @nextcloud/browserslist-config"
   ],
   "overrides": {
-    "minimatch": "^11.0.22"
+    "minimatch": "^11.0.31"
   },
   "dependencies": {
     "@nextcloud/auth": "^2.6.0",
